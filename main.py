@@ -14,6 +14,8 @@ EXCUSE = (
 
 
 def write_entry() -> str:
+    # The bounty runner checks /output/entry.txt first; fall back to a local
+    # ./output/entry.txt when the absolute root is not writable (e.g. sandbox).
     candidates = ["/output/entry.txt", "./output/entry.txt"]
     for path in candidates:
         try:
